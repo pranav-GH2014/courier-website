@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftX Courier Service</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    header { background: #007bff; color: #fff; padding: 20px 0; text-align: center; }
+    header h1 { margin-bottom: 10px; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 20px; }
+    nav a { color: #fff; text-decoration: none; font-weight: bold; }
+    section { padding: 50px 20px; max-width: 1100px; margin: auto; }
+    .hero { background: linear-gradient(to right, #007bff, #00bfff); color: white; text-align: center; padding: 80px 20px; }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 15px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+    .hero button { background: white; color: #007bff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #f5f5f5; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .about, .contact, .track { text-align: center; }
+    form { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 400px; margin: auto; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SwiftX Courier Service</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#track">Track</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Fast. Reliable. Anywhere.</h2>
+    <p>Your trusted partner for domestic and international deliveries.</p>
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </section>
+
+  <section id="services">
+    <h2 style="text-align:center;margin-bottom:20px;color:#007bff">Our Services</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Same-Day Delivery</h3>
+        <p>Swift local deliveries within hours. Ideal for urgent packages.</p>
+      </div>
+      <div class="card">
+        <h3>International Shipping</h3>
+        <p>Reliable global delivery with customs support and tracking.</p>
+      </div>
+      <div class="card">
+        <h3>Logistics Solutions</h3>
+        <p>End-to-end logistics for eCommerce and enterprises.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2 style="color:#007bff">About Us</h2>
+    <p style="margin-top:15px;max-width:700px;margin:auto;">SwiftX Courier Service has been delivering smiles and packages for over a decade. With our dedicated team, modern tracking, and nationwide network, we ensure your parcels reach safely and on time—every time.</p>
+  </section>
+
+  <section id="track" class="track">
+    <h2 style="color:#007bff">Track Your Package</h2>
+    <p style="margin:10px 0;">Enter your tracking number below:</p>
+    <form onsubmit="event.preventDefault();trackPackage();">
+      <input type="text" id="trackingNumber" placeholder="Enter tracking number" required>
+      <button type="submit">Track</button>
+    </form>
+    <p id="trackResult" style="margin-top:15px;font-weight:bold;color:#007bff;"></p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 style="color:#007bff">Contact Us</h2>
+    <p style="margin:10px 0;">We’d love to hear from you. Send us a message below!</p>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 SwiftX Courier Service. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function trackPackage() {
+      const trackingNumber = document.getElementById('trackingNumber').value;
+      const result = document.getElementById('trackResult');
+      result.textContent = `Tracking ${trackingNumber}: Your package is currently in transit.`;
+    }
+  </script>
+</body>
+</html>
